@@ -9,6 +9,7 @@ Variável global que guarda em seu registro diversas "sub variáveis":
    * booliana de ação, representando a entrada do jogador.
 * camera
    * vetor de posição da câmera.
+   * camera do Raylib
 * game_window
    * tamanho horizontal da tela
    * tamanho vertical da tela
