@@ -62,7 +62,7 @@ Procedimento:
 
 Atualiza o retângulo global do `Collider`iterado de acordo com a posição do `Position`. 
 
-Nada é feito com o componente `Velocity`, sua função como componente de escrita serve de filtro, assim, esse sistema  só será executado em entidades com movimento.
+Nada é feito com o componente `Velocity`, sua função como componente de leitura serve de filtro, assim, esse sistema  só será executado em entidades com movimento.
 
 ### CollisionDetection
 Leitura: `Collider`  
