@@ -22,13 +22,19 @@ Esses valores são atualizados diretamente no game loop.
 Informa qual entidade está presente, isso é, se é um mapa de ladrilhos, um colisor de parede, o trem, o personagem do jogador, etc.
 O valor do enésimo membro da enumeração é equivalente a `2ⁿ`
 
+### CollisionState
+Informa o estado de colisão com outro objeto, pode ser Enter ou Stay.
+
 ## Componentes
 ## Player
 Indica que a entidade é o jogador
 Contém:
 
 ## Battery
-Indica que a entidade é uma pilha
+Indica que a entidade é uma pilha.
+Contém:
+* Vetor de direção.
+* Booliana que descreve se está encaixado ou não.
 
 ## Box
 Indica que a entidade é uma caixa
@@ -59,7 +65,10 @@ Contém:
 
 ### Collisions
 Contém:
-* Vetor de colisões sendo cada entrada contendo uma dupla `Collider` e `Rectangle`, que descreve o retângulo de interseção;
+* Vetor de colisões sendo cada entrada contendo uma tripla:
+   * `Collider`, colisor externo intersectado;
+   * `Rectangle` que descreve o retângulo de interseção;
+   * `CollisionState` que descreve se é Enter, Exit ou Stay.
 
 ## Sistemas
 
@@ -79,13 +88,17 @@ Procedimento:
 
 Num laço `i` será iterado os `Collider`s e `Collisions`s de uma entidade.
 
-Inicialmente será limpado as entradas do vetor de `Collisions`.
-
-Após isso, existirá um laço `j` que iterará sobre todos os `Collider`s do jogo, exceto o `Collider` iterado no laço `i`, essa verificação será feita graças a comparação de ID da entidade que está contida dentro do registro `Collider`.
+Dentro existirá um laço `j` que iterará sobre todos os `Collider`s do jogo, exceto o `Collider` iterado no laço `i`, essa verificação será feita graças a comparação de ID da entidade que está contida dentro do registro `Collider`.
 
 Sendo ambos os `Collider`s pertencentes à entidades diferentes, é primeiramente detectada se há interseção entre os retângulos globais de ambos os `Collider`s através da função `Raylib.CheckCollisionRecs`, passando ambos os retângulos como argumentos e recebendo como retorno uma booliana indicado se há ou não interseção.
 
-Se houver interseção, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j` e o retângulo de interseção, que pode ser obtido através do retorno da sub-rotina `Raylib.GetCollisionRec` passando como argumentos ambos os retângulos globais.
+Se houver interseção, é verificado se aquela interseção é a mesma que alguma das já identificadas em ciclos de jogo anteriores.
+
+Se é uma interseção já identificada, então o seu estado é modificado para Stay.
+
+Caso contrário, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j` e o retângulo de interseção, que pode ser obtido através do retorno da sub-rotina `Raylib.GetCollisionRec` passando como argumentos ambos os retângulos globais e o estado Enter no estado de colisões.
+
+Após isso é feito uma varredura de interseções do ciclo anterior que não foram identificadas, onde então são removidas do vetor.
 
 ***
 
@@ -110,7 +123,7 @@ Manipula o vetor de direção do `Velocity` de acordo com os valores guardados e
 Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham uma das etiquetas que podem impedir a movimentação do jogador, essa manipulação não é efetuada dependendo da etiqueta:
 
 1. Etiquetas de parede: é analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria a interseção, caso sim, então esse eixo do vetor de direção do `Velocity` será zerado.
-2. Etiqueta de elevador: o movimento é completamente anulado a não ser que haja permissão de sair através do `Globals.pode_sair`. Antes disso porém, essa variável global é negada toda vez que entra em contado com o elevador.
+2. Etiqueta de elevador: o movimento é completamente anulado a não ser que haja permissão de sair através do `Globals.pode_sair`. Antes disso porém, essa variável global é negada toda vez que entra em contado com o elevador. 
 
 
 ## BoxController
@@ -118,10 +131,15 @@ Leitura: `Box`, `Collisions`
 Escrita: `Velocity`  
 Procedimento:
 
+É similar ao `PlayerController`, ele manipula o vetor de direção do `Velocity` de acordo com o `Globals.player_input`, entretanto, ele só o faz se tiver colisão com o jogador, mas não o faz se houver colisão com a parede de acordo com a direção do movimento, também similar ao `PlayerController`.
+
+A análise de colisão também será feita de forma similar ao `PlayerController`.
 
 ## BatteryController
 Leitura: `Battery`, `Collisions`  
 Escrita: `Velocity`  
 Procedimento:
+
+Manipula o vetor de direção do `Velocity` de acordo com o estado do `Battery`
 
 *** 
