@@ -9,6 +9,10 @@ Variável global que guarda em seu registro diversas "sub variáveis":
    * booliana de ação, representando a entrada do jogador.
 * camera
    * vetor de posição da câmera.
+* game_window
+   * tamanho horizontal da tela
+   * tamanho vertical da tela
+   * título da janela
 
 Esses valores são atualizados diretamente no game loop.
 
