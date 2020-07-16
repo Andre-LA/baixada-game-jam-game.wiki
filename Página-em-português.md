@@ -13,7 +13,7 @@ Esses valores são atualizados diretamente no game loop.
 ## Enumerações
 ### EntityTag
 Informa qual entidade está presente, isso é, se é um mapa de ladrilhos, um colisor de parede, o trem, o personagem do jogador, etc.
-O valores dos inteiros de cada membro são equivalentes a `enum_fieldᶦ = 2ᶦ`
+O valor do enésimo membro da enumeração é equivalente a `2ⁿ`
 
 ## Componentes
 ## Player
