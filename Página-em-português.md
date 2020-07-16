@@ -7,6 +7,13 @@ Variável global que guarda em seu registro diversas "sub variáveis":
 * player_input
    * Vetor de direção, representando pra onde o jogador quer ir. 
    * booliana de ação, representando a entrada do jogador.
+* camera
+   * booliana para modo de interpolação.
+   * valor da % da interpolação.
+   * ponto inicial da interpolação.
+   * ponto final da interpolação.
+* estado elevador
+   * booliana "pode sair", indica se o personagem pode sair do elevador.
 
 Esses valores são atualizados diretamente no game loop.
 
@@ -18,6 +25,7 @@ O valor do enésimo membro da enumeração é equivalente a `2ⁿ`
 ## Componentes
 ## Player
 Indica que a entidade é o jogador
+Contém:
 
 ## Battery
 Indica que a entidade é uma pilha
@@ -99,7 +107,11 @@ Procedimento:
 
 Manipula o vetor de direção do `Velocity` de acordo com os valores guardados em `Globals.player_input`. 
 
-Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham na sua etiqueta a informação que pertencem à um colisor que deve impedir o movimento do jogador, é analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria a interseção, caso sim, então esse eixo do vetor de direção do `Velocity` será zerado.
+Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham uma das etiquetas que podem impedir a movimentação do jogador, essa manipulação não é efetuada dependendo da etiqueta:
+
+1. Etiquetas de parede: é analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria a interseção, caso sim, então esse eixo do vetor de direção do `Velocity` será zerado.
+2. Etiqueta de elevador: o movimento é completamente anulado a não ser que haja permissão de sair através do `Globals.pode_sair`. Antes disso porém, essa variável global é negada toda vez que entra em contado com o elevador.
+
 
 ## BoxController
 Leitura: `Box`, `Collisions`  
