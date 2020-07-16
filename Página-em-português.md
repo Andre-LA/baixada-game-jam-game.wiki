@@ -71,13 +71,13 @@ Procedimento:
 
 Num laço `i` será iterado os `Collider`s e `Collisions`s de uma entidade.
 
-Inicialmente será limpando as entradas do vetor de `Collisions`.
+Inicialmente será limpado as entradas do vetor de `Collisions`.
 
-Após isso, existirá um laço `j` que iterará sobre todos os `Collider`s do jogo exceto o `Collider` iterado no laço `i`, essa verificação será feita graças a comparação de ID da entidade que está contida dentro do registro `Collider`.
+Após isso, existirá um laço `j` que iterará sobre todos os `Collider`s do jogo, exceto o `Collider` iterado no laço `i`, essa verificação será feita graças a comparação de ID da entidade que está contida dentro do registro `Collider`.
 
-Sendo ambos os `Collider`s pertencentes à entidades diferentes, é primeiramente detectada se há interseção entre os retângulos globais de ambos os `Collider`s através da função `Raylib.CheckCollisionRecs`, passando ambos os retângulos como argumentos e recebendo como retorno uma booliana indicado se há ou nã* Velocidade de o interseção.
+Sendo ambos os `Collider`s pertencentes à entidades diferentes, é primeiramente detectada se há interseção entre os retângulos globais de ambos os `Collider`s através da função `Raylib.CheckCollisionRecs`, passando ambos os retângulos como argumentos e recebendo como retorno uma booliana indicado se há ou não interseção.
 
-Se houver interseção, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j` e o retângulo de interseção que pode ser obtido através do retorno da sub-rotina `Raylib.GetCollisionRec` passando como argumentos ambos os retângulos globais.
+Se houver interseção, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j` e o retângulo de interseção, que pode ser obtido através do retorno da sub-rotina `Raylib.GetCollisionRec` passando como argumentos ambos os retângulos globais.
 
 ***
 
@@ -99,7 +99,7 @@ Procedimento:
 
 Manipula o vetor de direção do `Velocity` de acordo com os valores guardados em `Globals.player_input`. 
 
-Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham na sua etiqueta a informação que pertencem à um colisor que deve impedir o movimento do jogador, é analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria a interseção, caso sim, então esse eixo será zerado no vetor de direção do `Velocity`.
+Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham na sua etiqueta a informação que pertencem à um colisor que deve impedir o movimento do jogador, é analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria a interseção, caso sim, então esse eixo do vetor de direção do `Velocity` será zerado.
 
 ## BoxController
 Leitura: `Box`, `Collisions`  
