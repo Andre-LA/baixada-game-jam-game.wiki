@@ -8,18 +8,13 @@ Variável global que guarda em seu registro diversas "sub variáveis":
    * Vetor de direção, representando pra onde o jogador quer ir. 
    * booliana de ação, representando a entrada do jogador.
 * camera
-   * booliana para modo de interpolação.
-   * valor da % da interpolação.
-   * ponto inicial da interpolação.
-   * ponto final da interpolação.
-* estado elevador
-   * booliana "pode sair", indica se o personagem pode sair do elevador.
+   * vetor de posição da câmera.
 
 Esses valores são atualizados diretamente no game loop.
 
 ## Enumerações
 ### EntityTag
-Informa qual entidade está presente, isso é, se é um mapa de ladrilhos, um colisor de parede, o trem, o personagem do jogador, etc.
+Informa qual entidade está presente, isso é, se é um mapa de ladrilhos, um colisor de parede, p personagem do jogador, etc.
 O valor do enésimo membro da enumeração é equivalente a `2ⁿ`
 
 ### CollisionState
@@ -30,8 +25,8 @@ Informa o estado de colisão com outro objeto, pode ser Enter ou Stay.
 Indica que a entidade é o jogador
 Contém:
 
-## Battery
-Indica que a entidade é uma pilha.
+## Cog
+Indica que a entidade é uma engrenagem.
 Contém:
 * Vetor de direção.
 * Booliana que descreve se está encaixado ou não.
@@ -39,22 +34,14 @@ Contém:
 ## Box
 Indica que a entidade é uma caixa
 
-## NPC
-Indica que a entidade é um personagem não controlável.
-
 ### Position
 Contém:
 * Vetor da posição da entidade.
 
 ### Velocity
 Contém:
-* Vetor normalizado de direção
+* Vetor normalizado de direção.
 * Número da velocidade escalar.
-
-### Waypoints
-Contém:
-* Vetor de pontos de espaço
-* Índice do ponto atual
 
 ### Collider
 Contém:
@@ -68,8 +55,8 @@ Contém:
 * Vetor de colisões sendo cada entrada contendo uma tripla:
    * `Collider`, colisor externo intersectado;
    * `Rectangle` que descreve o retângulo de interseção;
-   * `CollisionState` que descreve se é Enter, Exit ou Stay.
-
+   * `CollisionState` que descreve se é Enter ou Stay.
+Exit
 ## Sistemas
 
 ### CollidersSync
@@ -102,17 +89,6 @@ Após isso é feito uma varredura de interseções do ciclo anterior que não fo
 
 ***
 
-### WaypointController
-Leitura: `Waypoints`, `Position` 
-Escrita: `Velocity`  
-Procedimento:
-
-Atualiza a direção de `Velocity` para que ele se movimente até o ponto indicado pelo índice da posição atual de `Waypoint`. 
-
-O valor de direção é obtido através da normalização do vetor da diferença entre a posição do `Position` e a posição do ponto atual do `Waypoint`.
-
-Quando esse vetor de diferença é menor que `x` (esse x será especificado pelo código e não aqui), é incrementado o índice da posição atual de `Waypoint`, mas respeitando o limite do vetor de posições, dando um ciclo de volta para 0 se ultrapassar o limite.
-
 ## PlayerController
 Leitura: `Player`, `Collisions`, `Position`  
 Escrita: `Velocity`  
@@ -120,26 +96,35 @@ Procedimento:
 
 Manipula o vetor de direção do `Velocity` de acordo com os valores guardados em `Globals.player_input`. 
 
-Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham uma das etiquetas que podem impedir a movimentação do jogador, essa manipulação não é efetuada dependendo da etiqueta:
+Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham uma das etiquetas que podem impedir a movimentação do jogador, essa manipulação não é efetuada:
 
-1. Etiquetas de parede: é analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria a interseção, caso sim, então esse eixo do vetor de direção do `Velocity` será zerado.
-2. Etiqueta de elevador: o movimento é completamente anulado a não ser que haja permissão de sair através do `Globals.pode_sair`. Antes disso porém, essa variável global é negada toda vez que entra em contado com o elevador. 
-
+É analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria essa interseção, caso sim, então esse eixo do vetor de direção do `Velocity` será zerado.
 
 ## BoxController
 Leitura: `Box`, `Collisions`  
 Escrita: `Velocity`  
 Procedimento:
 
-É similar ao `PlayerController`, ele manipula o vetor de direção do `Velocity` de acordo com o `Globals.player_input`, entretanto, ele só o faz se tiver colisão com o jogador, mas não o faz se houver colisão com a parede de acordo com a direção do movimento, também similar ao `PlayerController`.
+É similar ao `PlayerController`, ele manipula o vetor de direção do `Velocity` de acordo com o `Globals.player_input`, entretanto, ele só o faz se:
+* Valor de ação do `Globals.player_input` for verdadeira;
+* Tiver uma distância mínima com o jogador
+* Não houver colisão com a parede de acordo com a direção do movimento, também similar ao `PlayerController`.
+
+Caso as condições acima sejam satisfeitas, a direção do `Velocity` será a negação da diferença entre o centro do retângulo de interseção e a posição do `Position` normalizada; caso contrário será zerada.
 
 A análise de colisão também será feita de forma similar ao `PlayerController`.
 
-## BatteryController
-Leitura: `Battery`, `Collisions`  
-Escrita: `Velocity`  
+## CogController
+Leitura: `Cog`, `Collisions`  
+Escrita: `Velocity`, `Position`  
 Procedimento:
 
-Manipula o vetor de direção do `Velocity` de acordo com o estado do `Battery`
+Caso a booliana que descreve se está encaixado seja avaliado como verdadeira, a direção do `Velocity` é zerado e posição do `Position` será definida como a posição do ladrilho de encaixe, caso contrário:
+
+Ao estar numa distância mínima com o jogador, e o valor de ação do `Globals.player_input` for verdadeira, a direção do vetor de direção do `Velocity` é manipulada sendo seu valor com um dos eixos zerados (ou seja, direita, cima, esquerda ou baixo), baseado na negação da diferença entre o centro do retângulo de interseção e a posição do `Position` normalizada (similar ao `BoxController`).
+
+A direção do `Velocity` será zerada quando houver colisão com alguma entidade que o possa parar.
+
+Entretanto, se a colisão com a parede for do ladrilho de encaixe, então a booliana que descreve se está encaixado é definida como verdadeira.
 
 *** 
