@@ -7,6 +7,7 @@ Variável global que guarda em seu registro diversas "sub variáveis":
 * player_input
    * Vetor de direção, representando pra onde o jogador quer ir. 
    * booliana de ação, representando a entrada do jogador.
+   * inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação do jogador.
 * camera
    * vetor de posição da câmera.
    * camera do Raylib
