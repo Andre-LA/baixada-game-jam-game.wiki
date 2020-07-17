@@ -26,18 +26,18 @@ O valor do enésimo membro da enumeração é equivalente a `2ⁿ`
 Informa o estado de colisão com outro objeto, pode ser Enter ou Stay.
 
 ## Componentes
-## Player
+### Player
 Indica que a entidade é o jogador
 Contém:
 * inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação do jogador.
 
-## Cog
+### Cog
 Indica que a entidade é uma engrenagem.
 Contém:
 * Vetor de direção.
 * Booliana que descreve se está encaixado ou não.
 
-## Box
+### Box
 Indica que a entidade é uma caixa
 Contém:
 * inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação da caixa.
@@ -66,6 +66,21 @@ Contém:
    * `Rectangle` que descreve o retângulo de interseção;
    * `CollisionState` que descreve se é Enter ou Stay.
 Exit
+
+### Sprite
+Contém:
+* Folha de sprites, com todos os sprites possíveis da entidade
+* inteiro indicando qual sprite será desenhar
+* retângulo do sprite do quadro de animação dentro da folha de sprites
+
+### Animation
+* vetor de vetores de inteiros, cada inteiro corresponderá a um quadro de animação, e cada linha uma animação diferente
+* inteiro indicando qual a animação atual
+* inteiro indicando qual quadro de animação atual
+
+### Tilemap
+
+
 ## Sistemas
 
 ### CollidersSync
@@ -137,3 +152,12 @@ A direção do `Velocity` será zerada quando houver colisão com alguma entidad
 Entretanto, se a colisão com a parede for do ladrilho de encaixe, então a booliana que descreve se está encaixado é definida como verdadeira.
 
 *** 
+
+## TilemapPainter
+
+## SpritePainter
+Leitura: `Sprite`
+
+Pra cada `Sprite` iterado é desenhada via `Raylib.DrawTextureRec`.
+
+## Animation
