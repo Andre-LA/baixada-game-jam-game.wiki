@@ -156,7 +156,8 @@ Entretanto, se a colisão com a parede for do ladrilho de encaixe, então a bool
 ## TilemapPainter
 
 ## SpritePainter
-Leitura: `Sprite`
+Leitura: `Sprite`, `Position`  
+Procedimento: 
 
 Pra cada `Sprite` iterado é desenhada via `Raylib.DrawTextureRec`.
 
