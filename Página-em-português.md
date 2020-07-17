@@ -7,7 +7,6 @@ Variável global que guarda em seu registro diversas "sub variáveis":
 * player_input
    * Vetor de direção, representando pra onde o jogador quer ir. 
    * booliana de ação, representando a entrada do jogador.
-   * inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação do jogador.
 * camera
    * vetor de posição da câmera.
    * camera do Raylib
@@ -30,6 +29,7 @@ Informa o estado de colisão com outro objeto, pode ser Enter ou Stay.
 ## Player
 Indica que a entidade é o jogador
 Contém:
+* inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação do jogador.
 
 ## Cog
 Indica que a entidade é uma engrenagem.
@@ -39,6 +39,9 @@ Contém:
 
 ## Box
 Indica que a entidade é uma caixa
+Contém:
+* inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação da caixa.
+* número com a distância mínima do jogador
 
 ### Position
 Contém:
