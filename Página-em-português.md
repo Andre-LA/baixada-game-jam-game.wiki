@@ -170,6 +170,6 @@ Para isso, é guardado o índice do laço dentro do vetor anteriormente criado, 
 Após isso, se inicia o 2º procedimento, que é a pintura dos sprites.
 Esse procedimento obedece a ordem dos índices guardados no vetor ao invés de iterar normalmente como nos outros procedimentos.
 
-Pra cada `Sprite` iterado é desenhada via `Raylib.DrawTextureRec`.
+Pra cada `Sprite` iterado é 1º atualizado seu retângulo do quadro de animação e então é pintado seu sprite via `Raylib.DrawTextureRec`.
 
 ## Animation
