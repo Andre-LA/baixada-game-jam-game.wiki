@@ -181,6 +181,6 @@ Procedimento:
 
 Primeiro, se a booliana de pausa é avaliada como falsa, é então incrementado dentro do real de tempo percorrido o intervalo em relação ao quadro anterior.
 
-Depois é obtido o vetor da dupla de animação em curso, se o intervalo dessa animação for menor que o intervalo percorrido, então o intervalo percorrido será zerado e o quadro atual incrementado (voltando pra 0 se ultrapassar o tamanho do vetor de quadros).
+Depois é obtido o vetor da dupla de animação em curso, se o intervalo percorrido for maior que o intervalo dessa animação, então o intervalo percorrido será zerado e o quadro atual incrementado (voltando pra 0 se ultrapassar o tamanho do vetor de quadros).
 
 Após isso, é obtido o valor do vetor de inteiros (que representa os quadros de animação da animação) no índice do quadro atual, e esse valor é copiado para o valor inteiro de quadro de animação do `Sprite`.
