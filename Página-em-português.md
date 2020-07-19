@@ -113,6 +113,14 @@ Caso contrário, então será adicionado ao vetor de interseções do `Collision
 
 Após isso é feito uma varredura de interseções do ciclo anterior que não foram identificadas, onde então são removidas do vetor.
 
+## ShowCollisions
+(Utilidade de desenvolvimento)  
+Leitura: `Collisions`, `Collider`  
+Escrita:  
+Procedimento:
+
+Pinta os retângulos dos colisores de verde ou azul se for Enter ou Stay respectivamente, e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
+
 ***
 
 ## PlayerController
@@ -184,11 +192,3 @@ Primeiro, se a booliana de pausa é avaliada como falsa, é então incrementado 
 Depois é obtido o vetor da dupla de animação em curso, se o intervalo percorrido for maior que o intervalo dessa animação, então o intervalo percorrido será zerado e o quadro atual incrementado (voltando pra 0 se ultrapassar o tamanho do vetor de quadros).
 
 Após isso, é obtido o valor do vetor de inteiros (que representa os quadros de animação da animação) no índice do quadro atual, e esse valor é copiado para o valor inteiro de quadro de animação do `Sprite`.
-
-## ShowCollisions
-Leitura: `Collisions`, `Collider`  
-Escrita:  
-Procedimento:
-
-(Utilidade de desenvolvimento)
-Pinta os retângulos dos colisores de verde ou azul se for Enter ou Stay respectivamente, e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
