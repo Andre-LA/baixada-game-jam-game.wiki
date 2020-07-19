@@ -70,11 +70,11 @@ Exit
 ### Sprite
 Contém:
 * Folha de sprites, com todos os sprites possíveis da entidade
-* inteiro indicando qual sprite será desenhar
+* inteiro indicando qual sprite será pintado
 * retângulo do sprite do quadro de animação dentro da folha de sprites
 
-### Animation
-* vetor de vetores de inteiros, cada inteiro corresponderá a um quadro de animação, e cada linha uma animação diferente
+### Animations
+* vetor de uma dupla, contendo um vetores de inteiros, onde cada inteiro corresponderá a um quadro de animação; e um real com o intervalo de duração de cada quadro. Cada elemento do vetor de duplas correspondente a uma animação diferente.
 * inteiro indicando qual a animação atual
 * inteiro indicando qual quadro de animação atual
 
@@ -173,3 +173,7 @@ Esse procedimento obedece a ordem dos índices guardados no vetor ao invés de i
 Pra cada `Sprite` iterado é 1º atualizado seu retângulo do quadro de animação e então é pintado seu sprite via `Raylib.DrawTextureRec`.
 
 ## Animation
+Leitura:  
+Escrita: `Animations`, `Sprite`  
+Procedimento:
+
