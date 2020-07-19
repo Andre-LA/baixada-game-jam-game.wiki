@@ -161,11 +161,11 @@ Procedimento:
 
 Esse sistema contém dois procedimentos, o 1º com o intuito de gerar a ordem de pintura e a segunda com a pintura em si, obedecendo a ordem de pintura.
 
-Antes de tudo, é criado um vetor de inteiros do mesmo tamanho da quantidade de entidades que serão iteradas nos procedimentos.
+Antes de tudo, é criado dois vetores de inteiros do mesmo tamanho da quantidade de entidades que serão iteradas nos procedimentos.
 
 O 1º procedimento itera sobre os índices geracionais das entidades do sistema e analisando o eixo Y da posição do `Position`, sprites que estão com valor maior de altura deverá ser pintado antes.
 
-Para isso, é guardado o índice do laço dentro do vetor anteriormente criado, de forma que sprites com posição Y maior ficarão no inicio do vetor de inteiros.
+Para isso, é guardado o índice do laço dentro do vetor anteriormente criado e a posição correspondente no segundo vetor, de forma que sprites com posição Y maior ficarão no inicio do vetor de inteiros.
 
 Após isso, se inicia o 2º procedimento, que é a pintura dos sprites.
 Esse procedimento obedece a ordem dos índices guardados no vetor ao invés de iterar normalmente como nos outros procedimentos.
