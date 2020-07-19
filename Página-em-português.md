@@ -109,7 +109,7 @@ Também é verificado se o `Collider` do laço J já estava cadastrado antes.
 
 Se houver interseção, é verificado se aquela interseção é a mesma que alguma das já identificadas em ciclos de jogo anteriores.
 
-Se é uma interseção já identificada, então o seu estado é modificado para Stay.
+Se é uma interseção já identificada, então o seu estado é modificado para Stay e seu retângulo de interseção atualizado.
 
 Caso contrário, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j` e o retângulo de interseção, que pode ser obtido através do retorno da sub-rotina `Raylib.GetCollisionRec` passando como argumentos ambos os retângulos globais e o estado Enter no estado de colisões.
 
