@@ -191,4 +191,4 @@ Escrita:
 Procedimento:
 
 (Utilidade de desenvolvimento)
-Pinta os retângulos dos colisores de azul e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
+Pinta os retângulos dos colisores de verde ou azul se for Enter ou Stay respectivamente, e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
