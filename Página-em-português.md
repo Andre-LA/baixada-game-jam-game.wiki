@@ -105,13 +105,15 @@ Dentro existirá um laço `j` que iterará sobre todos os `Collider`s do jogo, e
 
 Sendo ambos os `Collider`s pertencentes à entidades diferentes, é primeiramente detectada se há interseção entre os retângulos globais de ambos os `Collider`s através da função `Raylib.CheckCollisionRecs`, passando ambos os retângulos como argumentos e recebendo como retorno uma booliana indicado se há ou não interseção.
 
+Também é verificado se o `Collider` do laço J já estava cadastrado antes.
+
 Se houver interseção, é verificado se aquela interseção é a mesma que alguma das já identificadas em ciclos de jogo anteriores.
 
 Se é uma interseção já identificada, então o seu estado é modificado para Stay.
 
 Caso contrário, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j` e o retângulo de interseção, que pode ser obtido através do retorno da sub-rotina `Raylib.GetCollisionRec` passando como argumentos ambos os retângulos globais e o estado Enter no estado de colisões.
 
-Após isso é feito uma varredura de interseções do ciclo anterior que não foram identificadas, onde então são removidas do vetor.
+Entretanto, se não há interseção, mas é um colisor já cadastrado nas interseções, então a entrada identificada nas interseções é removida.
 
 ## ShowCollisions
 (Utilidade de desenvolvimento)  
