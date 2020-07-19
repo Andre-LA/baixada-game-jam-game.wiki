@@ -186,8 +186,9 @@ Depois é obtido o vetor da dupla de animação em curso, se o intervalo percorr
 Após isso, é obtido o valor do vetor de inteiros (que representa os quadros de animação da animação) no índice do quadro atual, e esse valor é copiado para o valor inteiro de quadro de animação do `Sprite`.
 
 ## ShowCollisions
-Leitura: `Collisions`, `Collider`
-Escrita:
+Leitura: `Collisions`, `Collider`  
+Escrita:  
 Procedimento:
 
+(Utilidade de desenvolvimento)
 Pinta os retângulos dos colisores de azul e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
