@@ -115,14 +115,6 @@ Caso contrário, então será adicionado ao vetor de interseções do `Collision
 
 Entretanto, se não há interseção, mas é um colisor já cadastrado nas interseções, então a entrada identificada nas interseções é removida.
 
-## ShowCollisions
-(Utilidade de desenvolvimento)  
-Leitura: `Collisions`, `Collider`  
-Escrita:  
-Procedimento:
-
-Pinta os retângulos dos colisores de verde ou azul se for Enter ou Stay respectivamente, e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
-
 ***
 
 ## PlayerController
@@ -165,6 +157,19 @@ Entretanto, se a colisão com a parede for do ladrilho de encaixe, então a bool
 
 *** 
 
+## Animation
+Leitura:  
+Escrita: `Animations`, `Sprite`  
+Procedimento:
+
+Primeiro, se a booliana de pausa é avaliada como falsa, é então incrementado dentro do real de tempo percorrido o intervalo em relação ao quadro anterior.
+
+Depois é obtido o vetor da dupla de animação em curso, se o intervalo percorrido for maior que o intervalo dessa animação, então o intervalo percorrido será zerado e o quadro atual incrementado (voltando pra 0 se ultrapassar o tamanho do vetor de quadros).
+
+Após isso, é obtido o valor do vetor de inteiros (que representa os quadros de animação da animação) no índice do quadro atual, e esse valor é copiado para o valor inteiro de quadro de animação do `Sprite`.
+
+***
+
 ## TilemapPainter
 
 ## SpritePainter
@@ -184,13 +189,12 @@ Esse procedimento obedece a ordem dos índices guardados no vetor ao invés de i
 
 Pra cada `Sprite` iterado é 1º atualizado seu retângulo do quadro de animação e então é pintado seu sprite via `Raylib.DrawTextureRec`.
 
-## Animation
-Leitura:  
-Escrita: `Animations`, `Sprite`  
+***
+
+## ShowCollisions
+(Utilidade de desenvolvimento)  
+Leitura: `Collisions`, `Collider`  
+Escrita:  
 Procedimento:
 
-Primeiro, se a booliana de pausa é avaliada como falsa, é então incrementado dentro do real de tempo percorrido o intervalo em relação ao quadro anterior.
-
-Depois é obtido o vetor da dupla de animação em curso, se o intervalo percorrido for maior que o intervalo dessa animação, então o intervalo percorrido será zerado e o quadro atual incrementado (voltando pra 0 se ultrapassar o tamanho do vetor de quadros).
-
-Após isso, é obtido o valor do vetor de inteiros (que representa os quadros de animação da animação) no índice do quadro atual, e esse valor é copiado para o valor inteiro de quadro de animação do `Sprite`.
+Pinta os retângulos dos colisores de verde ou azul se for Enter ou Stay respectivamente, e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
