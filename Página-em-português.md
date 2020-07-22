@@ -157,6 +157,13 @@ Entretanto, se a colisão com a parede for do ladrilho de encaixe, então a bool
 
 *** 
 
+## Velocity System
+Leitura: `Velocity`  
+Escrita: `Position`  
+Procedimento:
+
+Apenas incrementa a posição do `Position` pela multiplicação da velocidade escalar do `Velocity`com a direção do mesmo.
+
 ## Animation
 Leitura:  
 Escrita: `Animations`, `Sprite`  
