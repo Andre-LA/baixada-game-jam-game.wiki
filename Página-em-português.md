@@ -151,7 +151,7 @@ Procedimento:
 
 O procedimento abaixo só ocorrerá se o valor de encaixe de `Gear` estiver como falsa.
 
-Ao estar em interseção com o jogador e o valor de ação do `Globals.player_input` for verdadeira, é definida a direção do `Velocity` como a direção da interseção.
+Ao estar em interseção com o jogador e o valor de ação do `Globals.player_input` for verdadeira, é definida a direção do `Velocity` como a direção da interseção, entretanto o eixo de direção com menor valor é zerada.
 
 Se houver interseção com a entidade de encaixe, então o valor de encaixe é definida como verdadeira.
 
