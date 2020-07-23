@@ -7,6 +7,8 @@ Variável global que guarda em seu registro diversas "sub variáveis":
 * player_input
    * Vetor de direção, representando pra onde o jogador quer ir. 
    * booliana de ação, representando a entrada do jogador.
+* engaged_slots
+   * vetor de boolianas, cada índice se refere a um encaixe de engrenagem, o valor indica se o encaixe está com uma engrenagem encaixada.
 * camera
    * vetor de posição da câmera.
    * camera do Raylib
@@ -34,6 +36,16 @@ Indica que a entidade é uma engrenagem.
 Contém:
 * Vetor de direção.
 * Booliana que descreve se está encaixado ou não.
+
+### GearSlot
+Indica que a entidade é um encaixe pra engrenagem.  
+Contém:
+* inteiro sem sinal, se refere a um índice do `Globals.engaged_slots`.
+
+### Brigde
+Indica que a entidade é uma passagem de ponte.  
+Contém:
+* inteiro sem sinal, se refere a um índice do `Globals.engaged_slots`.
 
 ### Box
 Indica que a entidade é uma caixa
@@ -157,13 +169,28 @@ Procedimento:
 Apenas incrementa a posição do `Position` pela multiplicação da velocidade escalar do `Velocity`com a direção do mesmo.
 
 ## ObstaclesSystem
-Leitura:  `Obstacles`, `Collisions`  
+Leitura: `Obstacles`, `Collisions`  
 Escrita: `Velocity`  
 Procedimento:
 
 Obtém as interseções da colisão da entidade iterada e os itera num laço `j`. 
 
 Se a interseção iterada contém algum dos bits da máscara de bits definido em `Obstacles`, a direção de `Velocity` será zerada (pra cada eixo) se a direção da velocidade e a direção da interseção forem opostas.
+
+## EngageSystem
+Leitura: `Collisions`  
+Escrita: `GearSlot`  
+Procedimento:
+
+Se houver interseção com uma engrenagem, o valor de `Globals.engaged_slots` é definida como verdadeira.
+
+## BridgeSystem
+Leitura: `Brigde`,
+Escrita: `Collider`
+
+Verifica se o índice (guardado em `Bridge`) de `Globals.engaged_slots` está verdadeiro.
+
+Se estiver, modifica a etiqueta do `Collider` pra de uma ponte liberada.
 
 ## Animation
 Leitura:  
