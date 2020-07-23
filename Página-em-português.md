@@ -151,7 +151,7 @@ Procedimento:
 
 O procedimento abaixo só ocorrerá se o valor de encaixe de `Gear` estiver como falsa.
 
-Ao estar em interseção com o jogador e o valor de ação do `Globals.player_input` for verdadeira, é definida a direção do `Velocity` como a negação da direção da interseção.
+Ao estar em interseção com o jogador e o valor de ação do `Globals.player_input` for verdadeira, é definida a direção do `Velocity` como a direção da interseção.
 
 Se houver interseção com a entidade de encaixe, então o valor de encaixe é definida como verdadeira.
 
@@ -177,7 +177,11 @@ Procedimento:
 
 Obtém as interseções da colisão da entidade iterada e os itera num laço `j`. 
 
-Se a interseção iterada contém algum dos bits da máscara de bits definido em `Obstacles`, a direção de `Velocity` será zerada (pra cada eixo) se a direção da velocidade e a direção da interseção forem opostas.
+Se a interseção iterada contém algum dos bits da máscara de bits definido em `Obstacles`, haverá seguintes verificações para cada eixo:
+* se a direção do eixo da velocidade e a direção do eixo da interseção forem opostas;
+* se a proporção do tamanho do eixo do retângulo de interseção em relação ao tamanho do outro eixo do retângulo for menor que 1.
+
+Se ambas as verificações forem avaliadas como verdadeiras, a velocidade será zerada.
 
 ## EngageSystem
 Leitura: `Collisions`  
