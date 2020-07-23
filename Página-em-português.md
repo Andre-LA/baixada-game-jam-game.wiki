@@ -27,9 +27,7 @@ Informa o estado de colisão com outro objeto, pode ser Enter ou Stay.
 
 ## Componentes
 ### Player
-Indica que a entidade é o jogador
-Contém:
-* inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação do jogador.
+Indica que a entidade é o jogador  
 
 ### Cog
 Indica que a entidade é uma engrenagem.
@@ -39,9 +37,6 @@ Contém:
 
 ### Box
 Indica que a entidade é uma caixa
-Contém:
-* inteiro com a união de `EntityTag`s que descrevem quais são as etiquetas de entidade que podem impedir a movimentação da caixa.
-* número com a distância mínima do jogador
 
 ### Position
 Contém:
@@ -65,7 +60,6 @@ Contém:
    * `Collider`, colisor externo intersectado;
    * `Rectangle` que descreve o retângulo de interseção;
    * `CollisionState` que descreve se é Enter ou Stay.
-Exit
 
 ### Sprite
 Contém:
@@ -74,11 +68,16 @@ Contém:
 * retângulo do sprite do quadro de animação dentro da folha de sprites
 
 ### Animations
-* vetor de uma dupla, contendo um vetores de inteiros, onde cada inteiro corresponderá a um quadro de animação; e um real com o intervalo de duração de cada quadro. Cada elemento do vetor de duplas correspondente a uma animação diferente.
+Contém:
+* vetor de uma dupla, contendo um vetor de inteiros, onde cada inteiro corresponderá a um quadro de animação; e um real com o intervalo de duração de cada quadro. Cada elemento do vetor de duplas correspondente a uma animação diferente.
 * inteiro indicando qual a animação atual
 * inteiro indicando qual quadro de animação atual
 * real indicando qual tempo percorrido desde a última mudança de quadro.
 * booliana indicando se a animação está pausada.
+
+### Obstacles
+Contém
+* máscara de bits que guarda múltiplos `EntityTag`s
 
 ### Tilemap
 
@@ -92,7 +91,7 @@ Procedimento:
 
 Atualiza o retângulo global do `Collider`iterado de acordo com a posição do `Position`. 
 
-Nada é feito com o componente `Velocity`, sua função como componente de leitura serve de filtro, assim, esse sistema  só será executado em entidades com movimento.
+Nada é feito com o componente `Velocity`, sua função como componente de leitura serve de filtro, assim, esse sistema só será executado em entidades com movimento.
 
 ### CollisionDetection
 Leitura: `Collider`  
@@ -107,26 +106,22 @@ Sendo ambos os `Collider`s pertencentes à entidades diferentes, é primeirament
 
 Também é verificado se o `Collider` do laço J já estava cadastrado antes.
 
-Se houver interseção, é verificado se aquela interseção é a mesma que alguma das já identificadas em ciclos de jogo anteriores.
+Se houver interseção, é obtido o retângulo de interseção pelo retorno da função `Raylib.GetCollisionRec` passando ambos os retângulos globais como argumentos, depois é verificado se aquela interseção é a mesma que alguma das já identificadas em ciclos de jogo anteriores.
 
 Se é uma interseção já identificada, então o seu estado é modificado para Stay e seu retângulo de interseção atualizado.
 
-Caso contrário, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j` e o retângulo de interseção, que pode ser obtido através do retorno da sub-rotina `Raylib.GetCollisionRec` passando como argumentos ambos os retângulos globais e o estado Enter no estado de colisões.
+Caso contrário, então será adicionado ao vetor de interseções do `Collisions` uma nova entrada contendo o `Collider` do laço `j`, o retângulo de interseção obtido anteriormente e o estado Enter no estado de colisões.
 
 Entretanto, se não há interseção, mas é um colisor já cadastrado nas interseções, então a entrada identificada nas interseções é removida.
 
 ***
 
 ## PlayerController
-Leitura: `Player`, `Collisions`, `Position`  
+Leitura: `Player`  
 Escrita: `Velocity`  
 Procedimento:
 
-Manipula o vetor de direção do `Velocity` de acordo com os valores guardados em `Globals.player_input`. 
-
-Entretanto, caso haja colisões em `Collisions`, e um ou mais `Collider`s dessas interseções contenham uma das etiquetas que podem impedir a movimentação do jogador, essa manipulação não é efetuada:
-
-É analisado pra cada eixo (horizontal e vertical), via diferença entre a posição do `Position` e o centro do retângulo de interseção, se a direção do movimento do `Globals.player_input` aumentaria essa interseção, caso sim, então esse eixo do vetor de direção do `Velocity` será zerado.
+Manipula o vetor de direção do `Velocity` de acordo com os valores guardados em `Globals.player_input`.
 
 ## BoxController
 Leitura: `Box`, `Collisions`  
@@ -135,12 +130,7 @@ Procedimento:
 
 É similar ao `PlayerController`, ele manipula o vetor de direção do `Velocity` de acordo com o `Globals.player_input`, entretanto, ele só o faz se:
 * Valor de ação do `Globals.player_input` for verdadeira;
-* Tiver uma distância mínima com o jogador
-* Não houver colisão com a parede de acordo com a direção do movimento, também similar ao `PlayerController`.
-
-Caso as condições acima sejam satisfeitas, a direção do `Velocity` será a negação da diferença entre o centro do retângulo de interseção e a posição do `Position` normalizada; caso contrário será zerada.
-
-A análise de colisão também será feita de forma similar ao `PlayerController`.
+* houver interseção com o jogador
 
 ## CogController
 Leitura: `Cog`, `Collisions`  
@@ -157,12 +147,21 @@ Entretanto, se a colisão com a parede for do ladrilho de encaixe, então a bool
 
 *** 
 
-## Velocity System
+## VelocitySystem
 Leitura: `Velocity`  
 Escrita: `Position`  
 Procedimento:
 
 Apenas incrementa a posição do `Position` pela multiplicação da velocidade escalar do `Velocity`com a direção do mesmo.
+
+## ObstaclesSystem
+Leitura:  `Obstacles`, `Collisions`  
+Escrita: `Velocity`  
+Procedimento:
+
+Obtém as interseções da colisão da entidade iterada e os itera num laço `j`. 
+
+Se a interseção iterada contém algum dos bits da máscara de bits definido em `Obstacles`, a direção de `Velocity` será zerada (pra cada eixo) se a direção da velocidade e a direção da interseção forem opostas.
 
 ## Animation
 Leitura:  
@@ -185,16 +184,16 @@ Procedimento:
 
 Esse sistema contém dois procedimentos, o 1º com o intuito de gerar a ordem de pintura e a segunda com a pintura em si, obedecendo a ordem de pintura.
 
-Antes de tudo, é criado dois vetores de inteiros do mesmo tamanho da quantidade de entidades que serão iteradas nos procedimentos.
+Antes de tudo, é criado dois vetores de tamanho igual ao da quantidade de entidades que serão iteradas nos procedimentos. O primeiro vetor é de inteiros e o segundo vetor é do mesmo tipo do membro `y` do `Vector2`
 
-O 1º procedimento itera sobre os índices geracionais das entidades do sistema e analisando o eixo Y da posição do `Position`, sprites que estão com valor maior de altura deverá ser pintado antes.
+O 1º procedimento itera sobre os índices geracionais das entidades do sistema. Analisando o eixo Y da posição do `Position`, sprites que estão com valor maior de altura deverá ser pintado antes.
 
-Para isso, é guardado o índice do laço dentro do vetor anteriormente criado e a posição correspondente no segundo vetor, de forma que sprites com posição Y maior ficarão no inicio do vetor de inteiros.
+Para isso, é guardado o índice do laço dentro do primeiro vetor anteriormente criado e a posição correspondente no segundo vetor, de forma que sprites com posição Y maior ficarão no inicio do vetor de inteiros.
 
 Após isso, se inicia o 2º procedimento, que é a pintura dos sprites.
 Esse procedimento obedece a ordem dos índices guardados no vetor ao invés de iterar normalmente como nos outros procedimentos.
 
-Pra cada `Sprite` iterado é 1º atualizado seu retângulo do quadro de animação e então é pintado seu sprite via `Raylib.DrawTextureRec`.
+Pra cada `Sprite` iterado no 2º procedimento, é atualizado seu retângulo do quadro de animação e então pintado seu sprite via `Raylib.DrawTextureRec`.
 
 ***
 
@@ -204,4 +203,7 @@ Leitura: `Collisions`, `Collider`
 Escrita:  
 Procedimento:
 
-Pinta os retângulos dos colisores de verde ou azul se for Enter ou Stay respectivamente, e os retângulos de interseção de vermelho. A pintura é um retângulo sem preenchimento.
+Pinta o retângulo global do colisor da entidade iterada de verde.
+Pra cada interseção, pinta o retângulo de interseção de azul ou vermelho se o estado de interseção for Enter ou Stay respectivamente.
+
+A pintura dos retângulos é um retângulo sem preenchimento.
