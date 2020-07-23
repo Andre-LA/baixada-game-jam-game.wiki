@@ -187,8 +187,9 @@ Procedimento:
 Se houver interseção com uma engrenagem, o valor de `Globals.engaged_slots` é definida como verdadeira.
 
 ## BridgeSystem
-Leitura: `Brigde`,
-Escrita: `Collider`
+Leitura: `Brigde`,  
+Escrita: `Collider`  
+Procedimento: 
 
 Verifica se o índice (guardado em `Bridge`) de `Globals.engaged_slots` está verdadeiro.
 
