@@ -137,13 +137,15 @@ Leitura: `Cog`, `Collisions`
 Escrita: `Velocity`, `Position`  
 Procedimento:
 
-Caso a booliana que descreve se está encaixado seja avaliado como verdadeira, a direção do `Velocity` é zerado e posição do `Position` será definida como a posição do ladrilho de encaixe, caso contrário:
+O procedimento abaixo só ocorrerá se o valor de encaixe de `Cog` estiver como falsa.
 
-Ao estar numa distância mínima com o jogador, e o valor de ação do `Globals.player_input` for verdadeira, a direção do vetor de direção do `Velocity` é manipulada sendo seu valor com um dos eixos zerados (ou seja, direita, cima, esquerda ou baixo), baseado na negação da diferença entre o centro do retângulo de interseção e a posição do `Position` normalizada (similar ao `BoxController`).
+Ao estar em interseção com o jogador e o valor de ação do `Globals.player_input` for verdadeira, é definida a direção do `Velocity` como a negação da direção da interseção.
 
-A direção do `Velocity` será zerada quando houver colisão com alguma entidade que o possa parar.
+Se houver interseção com a entidade de encaixe, então o valor de encaixe é definida como verdadeira.
 
-Entretanto, se a colisão com a parede for do ladrilho de encaixe, então a booliana que descreve se está encaixado é definida como verdadeira.
+Caso o valor de encaixe seja verdadeiro, então a posição da entidade deverá ser a posição do centro do colisor da entidade de encaixe (obtido via interseção).
+
+Obs: o valor da direção de `Velocity` nunca será zerada por esse sistema (a parada da engrenagem se dá pelo sistema de obstáculos).
 
 *** 
 
