@@ -146,7 +146,7 @@ Procedimento:
 
 ## GearController
 Leitura: `Gear`, `Collisions`  
-Escrita: `Velocity`, `Position`  
+Escrita: `Velocity`, `Position`, `Animations`  
 Procedimento:
 
 O procedimento abaixo só ocorrerá se o valor de encaixe de `Gear` estiver como falsa.
@@ -156,6 +156,8 @@ Ao estar em interseção com o jogador e o valor de ação do `Globals.player_in
 Se houver interseção com a entidade de encaixe, então o valor de encaixe é definida como verdadeira.
 
 Caso o valor de encaixe seja verdadeiro, então a posição da entidade deverá ser a posição do centro do colisor da entidade de encaixe (obtido via interseção).
+
+No final, pausa ou resume a animação analisando o tamanho da direção de `Velocity`
 
 Obs: o valor da direção de `Velocity` nunca será zerada por esse sistema (a parada da engrenagem se dá pelo sistema de obstáculos).
 
