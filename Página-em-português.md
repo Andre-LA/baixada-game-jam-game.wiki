@@ -29,7 +29,7 @@ Informa o estado de colisão com outro objeto, pode ser Enter ou Stay.
 ### Player
 Indica que a entidade é o jogador  
 
-### Cog
+### Gear
 Indica que a entidade é uma engrenagem.
 Contém:
 * Vetor de direção.
@@ -132,12 +132,12 @@ Procedimento:
 * Valor de ação do `Globals.player_input` for verdadeira;
 * houver interseção com o jogador
 
-## CogController
-Leitura: `Cog`, `Collisions`  
+## GearController
+Leitura: `Gear`, `Collisions`  
 Escrita: `Velocity`, `Position`  
 Procedimento:
 
-O procedimento abaixo só ocorrerá se o valor de encaixe de `Cog` estiver como falsa.
+O procedimento abaixo só ocorrerá se o valor de encaixe de `Gear` estiver como falsa.
 
 Ao estar em interseção com o jogador e o valor de ação do `Globals.player_input` for verdadeira, é definida a direção do `Velocity` como a negação da direção da interseção.
 
