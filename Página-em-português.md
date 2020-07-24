@@ -78,6 +78,7 @@ Contém:
 * Folha de sprites, com todos os sprites possíveis da entidade
 * inteiro indicando qual sprite será pintado
 * retângulo do sprite do quadro de animação dentro da folha de sprites
+* vetor de deslocamento
 
 ### Animations
 Contém:
@@ -90,9 +91,6 @@ Contém:
 ### Obstacles
 Contém
 * máscara de bits que guarda múltiplos `EntityTag`s
-
-### Tilemap
-
 
 ## Sistemas
 
@@ -212,8 +210,6 @@ Após isso, é obtido o valor do vetor de inteiros (que representa os quadros de
 
 ***
 
-## TilemapPainter
-
 ## SpritePainter
 Leitura: `Sprite`, `Position`  
 Procedimento: 
@@ -229,7 +225,7 @@ Para isso, é guardado o índice do laço dentro do primeiro vetor anteriormente
 Após isso, se inicia o 2º procedimento, que é a pintura dos sprites.
 Esse procedimento obedece a ordem dos índices guardados no vetor ao invés de iterar normalmente como nos outros procedimentos.
 
-Pra cada `Sprite` iterado no 2º procedimento, é atualizado seu retângulo do quadro de animação e então pintado seu sprite via `Raylib.DrawTextureRec`.
+Pra cada `Sprite` iterado no 2º procedimento, é atualizado seu retângulo do quadro de animação e então pintado seu sprite via `Raylib.DrawTextureRec` na posição de `Position` somado ao deslocamento do `Sprite`.
 
 ***
 
