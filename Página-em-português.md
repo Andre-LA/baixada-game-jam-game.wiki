@@ -157,7 +157,7 @@ Se houver interseção com a entidade de encaixe, então o valor de encaixe é d
 
 Caso o valor de encaixe seja verdadeiro, então a posição da entidade deverá ser a posição do retângulo global do colisor da entidade de encaixe (obtido via interseção).
 
-No final, pausa ou resume a animação analisando o tamanho da direção de `Velocity` e define a animação de acordo com o eixo com maior valor da direção de `Velocity`.
+No final, pausa ou resume a animação analisando o tamanho da direção de `Velocity` (estará pausado se não estiver em movimento) e define a animação de acordo com o eixo com maior valor da direção de `Velocity`.
 
 Obs: o valor da direção de `Velocity` nunca será zerada por esse sistema (a parada da engrenagem se dá pelo sistema de obstáculos).
 
