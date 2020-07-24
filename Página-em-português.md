@@ -155,7 +155,7 @@ Ao estar em interseção com o jogador e o valor de ação do `Globals.player_in
 
 Se houver interseção com a entidade de encaixe, então o valor de encaixe é definida como verdadeira.
 
-Caso o valor de encaixe seja verdadeiro, então a posição da entidade deverá ser a posição do centro do colisor da entidade de encaixe (obtido via interseção).
+Caso o valor de encaixe seja verdadeiro, então a posição da entidade deverá ser a posição do retângulo global do colisor da entidade de encaixe (obtido via interseção).
 
 No final, pausa ou resume a animação analisando o tamanho da direção de `Velocity` e define a animação de acordo com o eixo com maior valor da direção de `Velocity`.
 
